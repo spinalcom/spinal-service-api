@@ -113,7 +113,8 @@ export * from "./ticket/postMoveToStepTicket";
 export * from "./ticket/postTicketReadDetailsMultiple";
 export * from "./ticket/updateTicket";
 export * from './ticket/PostUnarchiveTicket';
-
+export * from "./ticket/putChangeProcessTicket";
+export * from "./ticket/putChangeWorkflowTicket";
 //MARK: Workflow
 export * from "./workflow/getWorkflowList";
 export * from "./workflow/getWorkflowProcessList";
