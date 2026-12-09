@@ -1,4 +1,4 @@
-import { AxiosRequestConfig } from "axios";
+import { AxiosRequestConfig, AxiosResponse } from "axios";
 interface SpinalWindow extends Window {
     spinalApi?: SpinalAPI;
 }
@@ -27,11 +27,11 @@ export declare class SpinalAPI {
     setBaseURL(url?: string): void;
     createUrl(apiRoute: string): string;
     createUrlWithPlatformId(buildingId: string, apiRoute: string): string;
-    get: <T = any>(url: string, config?: AxiosRequestConfig) => Promise<import("axios").AxiosResponse<T, any, {}>>;
-    post: <T = any>(url: string, data?: any, config?: AxiosRequestConfig) => Promise<import("axios").AxiosResponse<T, any, {}>>;
-    put: <T = any>(url: string, data?: any, config?: AxiosRequestConfig) => Promise<import("axios").AxiosResponse<T, any, {}>>;
-    patch: <T = any>(url: string, data?: any, config?: AxiosRequestConfig) => Promise<import("axios").AxiosResponse<T, any, {}>>;
-    delete: <T = any>(url: string, config?: AxiosRequestConfig) => Promise<import("axios").AxiosResponse<T, any, {}>>;
+    get: <T = any>(url: string, config?: AxiosRequestConfig) => Promise<AxiosResponse<T>>;
+    post: <T = any>(url: string, data?: any, config?: AxiosRequestConfig) => Promise<AxiosResponse<T>>;
+    put: <T = any>(url: string, data?: any, config?: AxiosRequestConfig) => Promise<AxiosResponse<T>>;
+    patch: <T = any>(url: string, data?: any, config?: AxiosRequestConfig) => Promise<AxiosResponse<T>>;
+    delete: <T = any>(url: string, config?: AxiosRequestConfig) => Promise<AxiosResponse<T>>;
     createIteratorCall<K extends (...args: any[]) => any>(fct: K, ...args: Parameters<K>): AsyncGenerator<Awaited<ReturnType<K>>>;
 }
 export {};

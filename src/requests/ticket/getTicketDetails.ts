@@ -1,4 +1,3 @@
-import type { promises } from "dns";
 import { SpinalAPI } from "../../spinalAPI"; // chemin relatif à src/requests/building
 import { ITicketObject } from "./_interfaces";
 

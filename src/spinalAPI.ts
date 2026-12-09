@@ -1,4 +1,4 @@
-import axios, { AxiosInstance, AxiosRequestConfig } from "axios";
+import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios";
 
 interface SpinalWindow extends Window {
   spinalApi?: SpinalAPI;
@@ -142,15 +142,15 @@ export class SpinalAPI {
   }
 
   // Méthodes HTTP
-  public get = <T = any>(url: string, config?: AxiosRequestConfig) =>
+  public get = <T = any>(url: string, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> =>
     this.axiosInstance.get<T>(url, config);
-  public post = <T = any>(url: string, data?: any, config?: AxiosRequestConfig) =>
+  public post = <T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> =>
     this.axiosInstance.post<T>(url, data, config);
-  public put = <T = any>(url: string, data?: any, config?: AxiosRequestConfig) =>
+  public put = <T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> =>
     this.axiosInstance.put<T>(url, data, config);
-  public patch = <T = any>(url: string, data?: any, config?: AxiosRequestConfig) =>
+  public patch = <T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> =>
     this.axiosInstance.patch<T>(url, data, config);
-  public delete = <T = any>(url: string, config?: AxiosRequestConfig) =>
+  public delete = <T = any>(url: string, config?: AxiosRequestConfig): Promise<AxiosResponse<T>> =>
     this.axiosInstance.delete<T>(url, config);
 
   async *createIteratorCall<K extends (...args: any[]) => any>(

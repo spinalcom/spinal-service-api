@@ -1,3 +1,4 @@
+import type { AxiosResponse } from "axios";
 import { SpinalAPI } from "../../spinalAPI";
 
 export type EndpointUpdateType = "currentValue" | "controlValue";
@@ -11,7 +12,7 @@ export async function putUpdateEndpoint(
     endpointId: number,
     updateType: EndpointUpdateType,
     body: IEndpointUpdateBody
-) {
+): Promise<AxiosResponse<any>> {
     const spinalAPI = SpinalAPI.getInstance();
 
     const path = `api/v1/endpoint/${endpointId}/update?updateType=${encodeURIComponent(updateType)}`;

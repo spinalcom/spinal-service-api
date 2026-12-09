@@ -1,22 +1,26 @@
 {
   "compileOnSave": true,
   "compilerOptions": {
-    "target": "es2015",
+    "target": "es2019",
+    "lib": ["es2019", "dom"],
     "module": "commonjs",
+    "moduleResolution": "bundler",
+    "rootDir": "src",
     "outDir": "dist",
     "sourceMap": true,
     "declaration": true,
     "experimentalDecorators": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "strict": false,
+    "types": ["node"]
   },
   "include": [
-    "src/**/*.ts",
+    "src/**/*.ts"
   ],
   "exclude": [
     "node_modules",
-    "!node_modules/@types",
-    "./dist/**/*.d.ts",
+    "./dist/**/*.d.ts"
   ]
 }
